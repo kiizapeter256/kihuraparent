@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIHURA PARENTS NURSERY & PRIMARY SCHOOL</title>
+<meta name="description" content="KIHURA PARENTS NURSERY & PRIMARY SCHOOL - Work Hard for Progress">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0ea5e9;
+  --secondary:#6366f1;
+  --dark:#0f172a;
+  --light:#f1f5f9;
+  --accent:#06b6d4;
+  --glass-bg:rgba(255,255,255,0.08);
+  --shadow:0 8px 24px rgba(0,0,0,0.15);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Poppins",sans-serif;
+  color:var(--light);
+  background:linear-gradient(135deg,#020617 0%,#0f172a 40%,#1e3a8a 100%);
+  background-attachment:fixed;
+  line-height:1.6;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:white}
+.container{max-width:1100px;margin:auto;padding:1.2rem}
+h1,h2,h3{font-family:"Playfair Display",serif;letter-spacing:0.5px}
+h1{font-size:1.8rem}
+h2{font-size:1.5rem;margin-bottom:0.3rem}
+h3{font-size:1.2rem;margin-bottom:0.4rem}
+
+/* NAVIGATION */
+header{
+  position:fixed;top:0;left:0;width:100%;
+  background:rgba(15,23,42,0.8);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+  box-shadow:var(--shadow);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:0.6rem 1rem}
+.logo{display:flex;align-items:center;gap:0.6rem}
+.logo img{
+  width:100px; /* magnified x2 */
+  height:100px;
+  border-radius:12px;
+  object-fit:cover;
+  border:2px solid var(--accent);
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+.logo-text{display:flex;flex-direction:column}
+.logo-text span:first-child{font-weight:700;font-size:1.1rem;color:white}
+.logo-text span:last-child{font-size:0.8rem;color:var(--accent)}
+nav ul{list-style:none;display:flex;gap:1rem}
+nav a{color:#e2e8f0;font-weight:500;transition:.3s}
+nav a:hover{color:white;text-shadow:0 0 6px var(--accent)}
+@media(max-width:850px){nav ul{flex-wrap:wrap;justify-content:center}}
+
+/* SEARCH BAR */
+.search-bar{
+  margin-top:90px;
+  text-align:center;
+  padding:0.6rem 1rem;
+}
+.search-bar input{
+  width:68%;
+  padding:0.6rem 1rem;
+  border-radius:10px;
+  border:none;
+  max-width:520px;
+  outline:none;
+}
+.search-bar button{
+  padding:0.6rem 0.9rem;margin-left:0.6rem;border-radius:10px;border:none;background:var(--accent);color:#0f172a;font-weight:700;cursor:pointer;
+}
+.search-bar button:hover{background:white}
+
+/* HERO / SLIDER */
+.hero{margin-top:20px}
+.slider{position:relative;overflow:hidden;border-radius:var(--radius);height:380px}
+.slide{display:none;position:absolute;inset:0}
+.slide img{width:100%;height:100%;object-fit:cover;filter:brightness(80%)}
+.slide.active{display:block;animation:fade 1.5s}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.slide-text{position:absolute;bottom:20px;left:20px;background:rgba(0,0,0,0.5);
+padding:1rem;border-radius:12px;max-width:70%;font-size:1.2rem;line-height:1.4}
+.slide-text strong{color:var(--accent)}
+
+/* SECTIONS / CARDS */
+section.card{
+  background:var(--glass-bg);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:var(--shadow);
+  border-radius:var(--radius);
+  padding:1.5rem;
+  margin-top:1.5rem;
+  transition:.4s;
+}
+section.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.25)}
+ul{padding-left:1.2rem}
+strong{color:var(--accent)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin-top:0.7rem}
+.gallery img{width:100%;height:130px;object-fit:cover;border-radius:10px;transition:.3s}
+.gallery img:hover{transform:scale(1.05) rotate(-1deg)}
+.notice{background:linear-gradient(90deg,var(--secondary),var(--primary));padding:0.6rem 1rem;
+border-radius:var(--radius);text-align:center;font-weight:600;animation:pulse 4s infinite alternate}
+@keyframes pulse{0%{opacity:1}50%{opacity:.75}100%{opacity:1}}
+iframe{border-radius:12px}
+footer{margin-top:2rem;text-align:center;padding:1rem 0;color:#cbd5e1;font-size:0.9rem;border-top:1px solid rgba(255,255,255,0.1)}
+#topBtn{position:fixed;bottom:25px;right:25px;background:var(--accent);color:#0f172a;
+border:none;padding:0.7rem;border-radius:50%;cursor:pointer;font-weight:bold;display:none;
+box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+#topBtn:hover{background:white;color:var(--dark)}
+.quick-links ul{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;padding:0;margin-top:0.5rem}
+.quick-links a{background:rgba(255,255,255,0.08);padding:0.5rem 1rem;border-radius:10px;color:var(--light);transition:.3s}
+.quick-links a:hover{background:var(--accent);color:var(--dark);font-weight:600}
+.follow-icons a{margin:0 0.4rem;font-size:1.3rem;display:inline-block;transition:0.3s}
+.follow-icons a:hover{transform:scale(1.2)}
+form input,form textarea{width:100%;padding:0.6rem;margin-top:0.5rem;border:none;border-radius:10px}
+form button{margin-top:0.8rem;background:var(--accent);border:none;padding:0.7rem 1.4rem;border-radius:10px;cursor:pointer;font-weight:600;color:#0f172a}
+form button:hover{background:white}
+
+/* Footer rotating text area */
+.footer-rotator{max-width:1100px;margin:1rem auto 0 auto;padding:1rem;border-radius:12px;background:rgba(15,23,42,0.6);color:#cbd5e1}
+.footer-text{min-height:80px;transition:opacity .6s ease;font-size:0.95rem}
+
+/* Modal styles */
+.modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px)}
+.modal-content{background:#0f172a;color:#e6eef8;margin:4% auto;padding:1.5rem;border-radius:12px;max-width:720px;box-shadow:var(--shadow);line-height:1.6}
+.close{color:var(--accent);float:right;font-size:1.4rem;cursor:pointer}
+.close:hover{color:white}
+.director-btn, .developer-btn{
+  background:var(--accent);color:var(--dark);padding:0.6rem 1rem;border:none;border-radius:10px;cursor:pointer;margin:0.7rem 0;font-weight:700;
+}
+.director-btn:hover, .developer-btn:hover{background:white}
+
+/* NEW: Sports slider */
+.sports-slider{position:relative;overflow:hidden;border-radius:12px;height:320px}
+.sports-slide{display:none;position:absolute;inset:0}
+.sports-slide img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.sports-slide.active{display:block;animation:fade 1s}
+
+/* NEW: School Media */
+#schoolMedia video{width:100%;border-radius:12px;margin-bottom:0.8rem}
+
+/* NEW: Adverts styling */
+#adverts p{background:rgba(255,255,255,0.06);padding:0.7rem;border-radius:10px;margin:0.5rem 0}
+
+/* small screens adjustments */
+@media(max-width:600px){
+  .logo img{width:70px;height:70px}
+  .slide-text{font-size:1rem;max-width:90%}
+  .modal-content{margin:8% 1rem}
+  .search-bar input{width:78%}
+}
+.highlight{background: #fff59d; color: #0f172a; padding:0 2px; border-radius:3px;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="navbar container">
+  <div class="logo">
+    <img src="school budge.jpg" alt="KIHURA School Badge">
+    <div class="logo-text">
+      <span>KIHURA PARENTS NURSERY & PRIMARY</span>
+      <span>“Work Hard for Progress”</span>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#academics">Academics</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+</header>
+
+<!-- SEARCH BAR (added) -->
+<div class="search-bar container" role="search" aria-label="Site search">
+  <input id="searchInput" type="text" placeholder="Search school information (e.g. admission, PLE, sports)...">
+  <button id="searchBtn" onclick="searchContent()">Search</button>
+  <button id="clearSearch" onclick="clearHighlights()" style="margin-left:8px;padding:0.6rem 0.9rem;border-radius:10px;border:none;background:rgba(255,255,255,0.08);color:var(--light);cursor:pointer">Clear</button>
+</div>
+
+<div class="hero container" id="home">
+<div class="slider">
+  <div class="slide active"><img src="front.jpg" alt=""><div class="slide-text">Empowering young minds with <strong>knowledge</strong> and <strong>discipline</strong>.</div></div>
+  <div class="slide"><img src="gallary2.jpg" alt=""><div class="slide-text">Where <strong>education</strong> meets <strong>talent and teamwork</strong>.</div></div>
+  <div class="slide"><img src="front3.jpg" alt=""><div class="slide-text">Join us as we celebrate <strong>Top Class Graduation — 3 Dec 2025</strong>.</div></div>
+</div>
+
+<div class="notice">🎓 Top Class Graduation — 3rd Dec 2025 | 🧠 PLE Exams — 11–12 Nov 2025</div>
+
+<!-- Buttons (director & developer) -->
+<div style="margin-top:1rem;">
+  <button class="director-btn" id="openDirector">🎓 Director’s Message</button>
+  <button class="developer-btn" id="devBtn" onclick="window.open('https://kiizapeter256.github.io/kiiza-portfolio','_blank')">👨‍💻 Developer Information</button>
+</div>
+
+<!-- QUICK LINKS -->
+<section class="card quick-links">
+<h2>Quick Links</h2>
+<ul>
+<li><a href="#admissions">Admissions</a></li>
+<li><a href="#academics">Academic Calendar</a></li>
+<li><a href="#news">News & Events</a></li>
+<li><a href="#resources">Parents & Pupil Resources</a></li>
+</ul>
+</section>
+
+<!-- LATEST NEWS -->
+<section id="news" class="card">
+<h2>Latest News & Events</h2>
+<ul>
+<li><strong>Sports Day:</strong> Scheduled for 20th July 2025 – come cheer for your houses!</li>
+<li><strong>Library Resource Launch:</strong> New e-Library and Reading Program opens 1st August 2025.</li>
+</ul>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="card">
+<h2>About Us</h2>
+<p><strong>History:</strong> Founded to provide quality education to learners in Bweyale and surrounding communities, Kihura Parents has grown to become a pillar of excellence.</p>
+<p><strong>Mission:</strong> To inspire and equip learners with knowledge, skills, and values for lifelong success.</p>
+<p><strong>Vision:</strong> A community of confident learners working hard for progress.</p>
+<h3>Headteacher’s Message</h3>
+<p>Welcome to KIHURA PARENTS! We believe in holistic education — nurturing the mind, body, and soul. Together we create a learning environment where every child thrives. <br><em>— Mr. Ojok Terencio, Headteacher</em></p>
+<h3>Staff Profile</h3>
+<ul>
+<li><strong>Director:</strong> OOLA RONALD — +256780443727</li>
+<li><strong>Headteacher:</strong> OJOK TERENCIO</li>
+<li><strong>PTA Chairman:</strong> Ajulu John</li>
+<li><strong>Area Chairman:</strong> Wamono</li>
+</ul>
+</section>
+
+<!-- ACCREDITATIONS & ACHIEVEMENTS -->
+<section id="achievements" class="card">
+<h2>Accreditations & Achievements</h2>
+<ul>
+<li>Registered and Licensed by the Ministry of Education & Sports, Uganda.</li>
+<li>Recognized for academic excellence in the Kiryandongo District PLE rankings.</li>
+<li>Top performers in regional music, dance, and drama competitions.</li>
+<li>Participation in National Primary Science Fairs.</li>
+</ul>
+</section>
+
+<!-- ONLINE ADMISSION -->
+<section id="online-admission" class="card">
+<h2>Online Admission Form</h2>
+<p>Parents can now apply online for admissions. Fill in the form below:</p>
+<form onsubmit="alert('Thank you! Your application has been received.');return false;">
+  <input type="text" placeholder="Child's Full Name" required>
+  <input type="text" placeholder="Class Applying For" required>
+  <input type="text" placeholder="Parent/Guardian Name" required>
+  <input type="tel" placeholder="Phone Number" required>
+  <textarea placeholder="Any additional message" rows="3"></textarea>
+  <button type="submit">Submit Application</button>
+</form>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery" class="card">
+<h2>Photo Gallery</h2>
+<div class="gallery">
+<img src="front.jpg" alt="">
+<img src="front2.jpg" alt="">
+<img src="front3.jpg" alt="">
+<img src="gallary.jpg" alt="">
+<img src="gallary1.jpg" alt="">
+<img src="gallary2.jpg" alt="">
+<img src="gallary4.jpg" alt="">
+</div>
+</section>
+
+<!-- FOLLOW US -->
+<section id="follow" class="card">
+<h2>Follow Us</h2>
+<p>Stay connected with KIHURA PARENTS SCHOOL online!</p>
+<div class="follow-icons">
+<a href="https://facebook.com" target="_blank" title="Facebook">🌐 Facebook</a> |
+<a href="https://x.com" target="_blank" title="X (Twitter)">X</a> |
+<a href="https://instagram.com" target="_blank" title="Instagram">📸 Instagram</a> |
+<a href="https://t.me" target="_blank" title="Telegram">💬 Telegram</a> |
+<a href="https://wa.me/256780443727" target="_blank" title="WhatsApp">📱 WhatsApp</a>
+</div>
+</section>
+
+<!-- ALUMNI -->
+<section id="alumni" class="card">
+<h2>Alumni Network & Support</h2>
+<p>Our alumni continue to be ambassadors of excellence. Join the KIHURA Alumni Network to connect, share, and give back to the school community.</p>
+<p><strong>Support & Donations:</strong> Contributions help improve learning facilities and provide scholarships. Contact the school office or donate through our support line <strong>+256780443727</strong>.</p>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="card">
+<h2>Academic Calendar 2025</h2>
+<ul>
+<li><strong>Term I:</strong> 3 Feb – 2 May</li>
+<li><strong>Visitation:</strong> 29 Mar</li>
+<li><strong>PTA Meeting:</strong> 25 Apr</li>
+<li><strong>Term II:</strong> 26 May – 22 Aug</li>
+<li><strong>Parents Meeting:</strong> 12 Jul</li>
+<li><strong>Term III:</strong> 15 Sep – 5 Dec</li>
+<li><strong>Top Class Graduation:</strong> 3 Dec 2025</li>
+<li><strong>PLE Exams:</strong> 11–12 Nov 2025</li>
+<li><strong>Public Holidays:</strong> Independence (9 Oct), Labor Day (1 May), Christmas, Eid al-Fitr (tentative)</li>
+</ul>
+</section>
+
+<!-- LATEST SPORTS NEWS (ADDED BELOW ACADEMICS) -->
+<section id="sportsNews" class="card">
+  <h2>Latest Sports News</h2>
+  <p>Highlights from recent school sporting events.</p>
+  <div class="sports-slider">
+    <div class="sports-slide active"><img src="sport4.jpeg" alt="Sport 4"></div>
+    <div class="sports-slide"><img src="sport3.webp" alt="Sport 3"></div>
+    <div class="sports-slide"><img src="sport2.jpg" alt="Sport 2"></div>
+    <div class="sports-slide"><img src="sport1.jpg" alt="Sport 1"></div>
+  </div>
+</section>
+
+<!-- SCHOOL MEDIA (VIDEOS) -->
+<section id="schoolMedia" class="card">
+  <h2>School Media</h2>
+  <p>Watch our classroom and learning videos below.</p>
+  <video controls>
+    <source src="learning video1.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <video controls>
+    <source src="learning video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</section>
+
+<!-- ADVERTS SECTION -->
+<section id="adverts" class="card">
+  <h2>School Adverts</h2>
+  <p>📢 Admissions for 2026 Academic Year are open! Apply now and secure your child’s place at Kihura Parents.</p>
+  <p>🎉 Join us for our Annual Speech Day & Sports Gala coming soon!</p>
+  <p>🏫 New e-Library resources available — visit the library for registration.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="card">
+<h2>Contact & Location</h2>
+<p>📍 <strong>Address:</strong> Kihura Village, Diika Parish, Kiryandongo — near Kihura Pentecostal Church</p>
+<p><strong>Director:</strong> +256780443727<br><strong>Inquiries:</strong> 0776539712 / 077691885</p>
+<div style="margin-top:1rem;height:280px">
+<iframe src="https://www.google.com/maps?q=Kihura+Pentecostal+Church,+Diika+Parish,+Kiryandongo,+Uganda&output=embed" width="100%" height="100%" allowfullscreen loading="lazy"></iframe>
+</div>
+</section>
+
+<!-- Footer rotating text area -->
+<div class="footer-rotator container" role="contentinfo">
+  <div class="footer-text" id="footerText"></div>
+</div>
+
+<footer>
+  <p>&copy; <span id="year"></span> KIHURA PARENTS NURSERY & PRIMARY SCHOOL — Bweyale, Kiryandongo.</p>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">↑</button>
+</div>
+
+<!-- Director Modal (button already present earlier) -->
+<div id="directorModal" class="modal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-labelledby="directorTitle">
+    <span class="close" id="closeDirector" title="Close">&times;</span>
+    <h2 id="directorTitle">🎓 Director’s Message — Mr. Oola Ronald</h2>
+    <p>Dear Parents, Guardians, and Visitors,</p>
+    <p>It gives me great pleasure to welcome you to Kihura Parents Nursery & Primary School, a center of learning, growth, and excellence located in Kihura Village, Diika Parish, Kyankende Subcounty, Kiryandongo District — just near Kihura Pentecostal Church.</p>
+    <p>At Kihura Parents, we believe that every child has the potential to shine when nurtured with love, discipline, and purpose. Our mission is to provide a holistic education that empowers learners intellectually, socially, spiritually, and morally — preparing them to become responsible citizens and future leaders.</p>
+    <p>Our dedicated team of teachers and staff work tirelessly to create a safe, engaging, and inclusive environment where each pupil can discover their talents, build confidence, and achieve academic excellence. We are proud of our tradition of hard work, strong values, and community spirit that defines the Kihura Parents family.</p>
+    <p>I invite you to explore our website, visit our school, and partner with us in shaping the next generation of achievers. Together, let us continue to live by our motto — <strong>“Work Hard for Progress.”</strong></p>
+    <p>Warm regards,<br><strong>Mr. Oola Ronald</strong><br>Director, Kihura Parents Nursery & Primary School</p>
+  </div>
+</div>
+
+<script>
+/* Year */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* HERO SLIDER (original) */
+let heroIndex=0;
+const heroSlides=document.querySelectorAll('.slide');
+if(heroSlides.length){
+  setInterval(()=> {
+    heroSlides[heroIndex].classList.remove('active');
+    heroIndex=(heroIndex+1)%heroSlides.length;
+    heroSlides[heroIndex].classList.add('active');
+  },3000);
+}
+
+/* SPORTS SLIDER (added) */
+let sportIndex=0;
+const sportSlides=document.querySelectorAll('.sports-slide');
+if(sportSlides.length){
+  setInterval(()=> {
+    sportSlides[sportIndex].classList.remove('active');
+    sportIndex=(sportIndex+1)%sportSlides.length;
+    sportSlides[sportIndex].classList.add('active');
+  },3000);
+}
+
+/* Top button */
+const topBtn=document.getElementById('topBtn');
+window.onscroll=function(){ topBtn.style.display=(document.documentElement.scrollTop>200)?'block':'none'; };
+topBtn.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+/* Director modal behavior */
+const modal=document.getElementById('directorModal');
+document.getElementById('openDirector').addEventListener('click',()=>{ modal.style.display='block'; modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; });
+document.getElementById('closeDirector').addEventListener('click',closeModal);
+window.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+window.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+function closeModal(){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+
+/* Footer rotating messages every 3 seconds */
+const footerMessages = [
+  "About Us:<br>Kihura Parents Nursery & Primary School is a leading center of excellence in Kiryandongo District, providing quality education rooted in discipline, integrity, and hard work.<br><strong>Motto:</strong> “Work Hard for Progress.”",
+  "📍 <strong>Contact Information</strong><br>Contact Us:<br>📍 Kihura Village, Diika Parish, Kyankende Subcounty, Kiryandongo District<br>☎️ +256 780 443 727 / +256 776 919 885<br>✉️ kihuraparents@gmail.com",
+  "Follow Us:<br>🌐 Facebook | 📸 Instagram | 💬 WhatsApp",
+  "Newsletter signup box<br>Stay updated! Subscribe to our school newsletter.<br>Map thumbnail / Google Maps embed<br>Mini photo carousel of school activities<br>Credits section<br><em>Designed & Developed by the ICT Club — Kihura Parents School.</em>"
+];
+let fIndex=0;
+const footerTextEl=document.getElementById('footerText');
+if(footerTextEl){
+  function rotateFooter(){ footerTextEl.style.opacity='0'; setTimeout(()=>{ footerTextEl.innerHTML=footerMessages[fIndex]; footerTextEl.style.opacity='1'; fIndex=(fIndex+1)%footerMessages.length; },600); }
+  rotateFooter(); setInterval(rotateFooter,3000);
+}
+
+/* SEARCH: highlights matches across sections and visible elements */
+function escapeRegExp(string) {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function clearHighlights(){
+  const highlighted=document.querySelectorAll('.highlight');
+  highlighted.forEach(h=>{
+    const parent=h.parentNode;
+    parent.replaceChild(document.createTextNode(h.textContent), h);
+  });
+  // also show all sections again
+  document.querySelectorAll('section.card, section').forEach(sec=>sec.style.display='block');
+  document.getElementById('searchInput').value='';
+}
+function searchContent(){
+  clearHighlights();
+  const q=document.getElementById('searchInput').value.trim();
+  if(!q) return;
+  const qEsc=escapeRegExp(q);
+  const regex=new RegExp('('+qEsc+')','ig');
+  const elements=document.querySelectorAll('section.card, section, p, h2, h3, li, .slide-text, .gallery img, .footer-text');
+  let found=false;
+  elements.forEach(el=>{
+    // skip images (we won't modify img elements' innerHTML)
+    if(el.tagName.toLowerCase()==='img') return;
+    const text=el.innerHTML;
+    if(text && text.toLowerCase().includes(q.toLowerCase())){
+      found=true;
+      // replace matches with highlighted span
+      el.innerHTML = text.replace(regex, '<span class="highlight">$1</span>');
+      // ensure parent section is visible
+      let parentSection = el.closest('section');
+      if(parentSection) parentSection.style.display='block';
+    } else {
+      // hide sections that don't contain match (only for section-level elements)
+      if(el.tagName.toLowerCase()==='section' || el.classList.contains('card')){
+        el.style.display='none';
+      }
+    }
+  });
+  if(!found) alert('No information found for: ' + q);
+}
+
+/* ensure gallery images not replaced by highlight routine (they were skipped) */
+
+/* Accessibility: focus management for modal */
+document.getElementById('openDirector').addEventListener('click', ()=> {
+  setTimeout(()=> document.getElementById('closeDirector').focus(), 200);
+});
+</script>
+</body>
+</html>
+
+
